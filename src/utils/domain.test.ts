@@ -7,7 +7,12 @@ import {
   jalaliStringToISO,
   parseJalaliString,
 } from './jalali';
-import { computeAnalyticsReport, computeRecordSummary } from './analytics';
+import {
+  computeAnalyticsReport,
+  computeRecordSummary,
+  normalizeSearchText,
+} from './analytics';
+import { buildPhysicianOptions, buildWardOptions } from './comboboxOptions';
 import { mergePhysicians, mergeRecords } from './sync';
 import { INITIAL_SEED_RECORDS } from '../data/seedRecords';
 import { CHECKLIST_ROWS, WARDS } from '../data/checklistSchema';
@@ -100,3 +105,38 @@ test('mergeRecords prefers newer updatedAt and preserves unique records', () => 
   assert.equal(mergedDocs.length, 1);
   assert.equal(mergedDocs[0].specialty, 'داخلی');
 });
+
+test('combobox option builders format specialty and medical code for search across all tabs', () => {
+  const wards = buildWardOptions();
+  assert.equal(wards.length, WARDS.length);
+
+  const opts = buildPhysicianOptions(
+    [
+      {
+        id: 'd1',
+        name: 'دکتر احمدی',
+        specialty: 'قلب',
+        medicalCode: '98765',
+        updatedAt: '2026-12-09T00:00:00Z',
+      },
+    ],
+    INITIAL_SEED_RECORDS
+  );
+  const first = opts.find((o) => o.value === 'دکتر احمدی');
+  assert.ok(first?.sublabel?.includes('۹۸۷۶۵'));
+  assert.ok(
+    normalizeSearchText(`${first?.label} ${first?.sublabel}`).includes('98765')
+  );
+  assert.ok(opts.some((o) => o.value === INITIAL_SEED_RECORDS[0].physicianName));
+});
+
+test('serial number normalization and Persian digit display match across ASCII and Persian numerals', async () => {
+  const { normalizeDigits, toPersianDigits } = await import('./jalali');
+  assert.equal(toPersianDigits('4058821'), '۴۰۵۸۸۲۱');
+  assert.equal(normalizeDigits('۴۰۵۸۸۲۱'), '4058821');
+  assert.equal(
+    normalizeDigits(INITIAL_SEED_RECORDS[0].serialNumber),
+    normalizeDigits(toPersianDigits(INITIAL_SEED_RECORDS[0].serialNumber))
+  );
+});
+

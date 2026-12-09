@@ -4,9 +4,15 @@
 @import "@fontsource/vazirmatn/700.css";
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   html {
     font-family: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   button:not(:disabled),
@@ -23,6 +29,13 @@
 }
 
 @media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+  }
+
   header,
   .no-print {
     display: none !important;

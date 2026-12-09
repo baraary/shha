@@ -25,10 +25,10 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'قهوه‌ای / عنابی',
       hex: '#78350F',
-      headerBgClass: 'bg-amber-950/[0.06]',
-      swatchClass: 'bg-amber-900',
-      accentTextClass: 'text-amber-950',
-      topStripClass: 'bg-amber-900',
+      headerBgClass: 'bg-amber-950/[0.06] dark:bg-amber-900/20',
+      swatchClass: 'bg-amber-900 dark:bg-amber-700',
+      accentTextClass: 'text-amber-950 dark:text-amber-200',
+      topStripClass: 'bg-amber-900 dark:bg-amber-700',
     },
     items: [
       { id: 'r1-i1', label: 'ثبت تشخیص‌ها و اقدامات درمانی' },
@@ -43,9 +43,9 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'زرد کهربایی',
       hex: '#D97706',
-      headerBgClass: 'bg-amber-50/90',
+      headerBgClass: 'bg-amber-50/90 dark:bg-amber-950/35',
       swatchClass: 'bg-amber-500',
-      accentTextClass: 'text-amber-900',
+      accentTextClass: 'text-amber-900 dark:text-amber-200',
       topStripClass: 'bg-amber-500',
     },
     items: [
@@ -61,9 +61,9 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'زرد',
       hex: '#CA8A04',
-      headerBgClass: 'bg-yellow-50/90',
+      headerBgClass: 'bg-yellow-50/90 dark:bg-yellow-950/30',
       swatchClass: 'bg-yellow-500',
-      accentTextClass: 'text-yellow-900',
+      accentTextClass: 'text-yellow-900 dark:text-yellow-200',
       topStripClass: 'bg-yellow-500',
     },
     items: [
@@ -78,9 +78,9 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'آبی آسمانی',
       hex: '#0284C7',
-      headerBgClass: 'bg-sky-50/90',
+      headerBgClass: 'bg-sky-50/90 dark:bg-sky-950/35',
       swatchClass: 'bg-sky-500',
-      accentTextClass: 'text-sky-900',
+      accentTextClass: 'text-sky-900 dark:text-sky-200',
       topStripClass: 'bg-sky-500',
     },
     items: [
@@ -95,10 +95,10 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'خاکستری (طوسی)',
       hex: '#64748B',
-      headerBgClass: 'bg-slate-100/90',
-      swatchClass: 'bg-slate-500',
-      accentTextClass: 'text-slate-800',
-      topStripClass: 'bg-slate-500',
+      headerBgClass: 'bg-slate-100/90 dark:bg-slate-800/75',
+      swatchClass: 'bg-slate-500 dark:bg-slate-400',
+      accentTextClass: 'text-slate-800 dark:text-slate-200',
+      topStripClass: 'bg-slate-500 dark:bg-slate-400',
     },
     items: [
       { id: 'r5-i1', label: 'تکمیل سربرگ مشاوره و ساعت' },
@@ -113,10 +113,10 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'سبز',
       hex: '#15803D',
-      headerBgClass: 'bg-green-50/90',
-      swatchClass: 'bg-green-600',
-      accentTextClass: 'text-green-900',
-      topStripClass: 'bg-green-600',
+      headerBgClass: 'bg-green-50/90 dark:bg-green-950/35',
+      swatchClass: 'bg-green-600 dark:bg-green-500',
+      accentTextClass: 'text-green-900 dark:text-green-200',
+      topStripClass: 'bg-green-600 dark:bg-green-500',
     },
     items: [
       { id: 'r6-i1', label: 'تکمیل کلیه آیتم‌های مربوط به برگه مراقبت قبل از عمل' },
@@ -130,9 +130,9 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'سرخابی ملایم',
       hex: '#BE185D',
-      headerBgClass: 'bg-rose-50/80',
+      headerBgClass: 'bg-rose-50/80 dark:bg-rose-950/35',
       swatchClass: 'bg-rose-500',
-      accentTextClass: 'text-rose-900',
+      accentTextClass: 'text-rose-900 dark:text-rose-200',
       topStripClass: 'bg-rose-500',
     },
     items: [
@@ -147,10 +147,10 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'سبز چمنی',
       hex: '#65A30D',
-      headerBgClass: 'bg-lime-50/90',
-      swatchClass: 'bg-lime-600',
-      accentTextClass: 'text-lime-950',
-      topStripClass: 'bg-lime-600',
+      headerBgClass: 'bg-lime-50/90 dark:bg-lime-950/30',
+      swatchClass: 'bg-lime-600 dark:bg-lime-500',
+      accentTextClass: 'text-lime-950 dark:text-lime-200',
+      topStripClass: 'bg-lime-600 dark:bg-lime-500',
     },
     items: [
       { id: 'r8-i1', label: 'وجود اطلاعات مربوط به چارت بیهوشی و مدت زمان بیهوشی' },
@@ -164,10 +164,10 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'قرمز',
       hex: '#DC2626',
-      headerBgClass: 'bg-red-50/85',
-      swatchClass: 'bg-red-600',
-      accentTextClass: 'text-red-950',
-      topStripClass: 'bg-red-600',
+      headerBgClass: 'bg-red-50/85 dark:bg-red-950/35',
+      swatchClass: 'bg-red-600 dark:bg-red-500',
+      accentTextClass: 'text-red-950 dark:text-red-200',
+      topStripClass: 'bg-red-600 dark:bg-red-500',
     },
     items: [
       { id: 'r9-i1', label: 'تکمیل سربرگ و ساعت شروع و پایان عمل' },
@@ -182,9 +182,9 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'سبز مغزپسته‌ای',
       hex: '#10B981',
-      headerBgClass: 'bg-emerald-50/85',
+      headerBgClass: 'bg-emerald-50/85 dark:bg-emerald-950/35',
       swatchClass: 'bg-emerald-500',
-      accentTextClass: 'text-emerald-950',
+      accentTextClass: 'text-emerald-950 dark:text-emerald-200',
       topStripClass: 'bg-emerald-500',
     },
     items: [
@@ -199,9 +199,9 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'طوسی روشن',
       hex: '#94A3B8',
-      headerBgClass: 'bg-zinc-100/90',
+      headerBgClass: 'bg-zinc-100/90 dark:bg-zinc-800/75',
       swatchClass: 'bg-zinc-400',
-      accentTextClass: 'text-zinc-900',
+      accentTextClass: 'text-zinc-900 dark:text-zinc-200',
       topStripClass: 'bg-zinc-400',
     },
     items: [
@@ -217,9 +217,9 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'نارنجی',
       hex: '#EA580C',
-      headerBgClass: 'bg-orange-50/90',
+      headerBgClass: 'bg-orange-50/90 dark:bg-orange-950/35',
       swatchClass: 'bg-orange-500',
-      accentTextClass: 'text-orange-950',
+      accentTextClass: 'text-orange-950 dark:text-orange-200',
       topStripClass: 'bg-orange-500',
     },
     items: [
@@ -234,10 +234,10 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'بنفش مخملی',
       hex: '#7C3AED',
-      headerBgClass: 'bg-violet-50/85',
-      swatchClass: 'bg-violet-600',
-      accentTextClass: 'text-violet-950',
-      topStripClass: 'bg-violet-600',
+      headerBgClass: 'bg-violet-50/85 dark:bg-violet-950/35',
+      swatchClass: 'bg-violet-600 dark:bg-violet-500',
+      accentTextClass: 'text-violet-950 dark:text-violet-200',
+      topStripClass: 'bg-violet-600 dark:bg-violet-500',
     },
     items: [
       { id: 'r13-i1', label: 'نمودار و کنترل علائم حیاتی' },
@@ -250,10 +250,10 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'آبی لاجوردی',
       hex: '#1D4ED8',
-      headerBgClass: 'bg-blue-50/85',
-      swatchClass: 'bg-blue-600',
-      accentTextClass: 'text-blue-950',
-      topStripClass: 'bg-blue-600',
+      headerBgClass: 'bg-blue-50/85 dark:bg-blue-950/35',
+      swatchClass: 'bg-blue-600 dark:bg-blue-500',
+      accentTextClass: 'text-blue-950 dark:text-blue-200',
+      topStripClass: 'bg-blue-600 dark:bg-blue-500',
     },
     items: [
       { id: 'r14-i1', label: 'مهر و امضا پزشک مربوطه' },
@@ -267,9 +267,9 @@ export const CHECKLIST_ROWS: readonly ChecklistRowDef[] = [
     sheetColor: {
       colorName: 'صورتی',
       hex: '#EC4899',
-      headerBgClass: 'bg-pink-50/85',
+      headerBgClass: 'bg-pink-50/85 dark:bg-pink-950/35',
       swatchClass: 'bg-pink-500',
-      accentTextClass: 'text-pink-950',
+      accentTextClass: 'text-pink-950 dark:text-pink-200',
       topStripClass: 'bg-pink-500',
     },
     items: [

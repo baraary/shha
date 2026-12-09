@@ -16,8 +16,17 @@
     <meta name="apple-mobile-web-app-title" content="ممیزی پرونده" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%icon.svg" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('hospital_audit_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-950">
+  <body class="bg-slate-50 text-slate-900 antialiased transition-colors duration-200 selection:bg-teal-100 selection:text-teal-950 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-teal-900 dark:selection:text-teal-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
