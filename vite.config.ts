@@ -5,8 +5,28 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
+function resolveBasePath(): string {
+  if (process.env.VITE_BASE_PATH) {
+    return process.env.VITE_BASE_PATH;
+  }
+  if (process.env.GITHUB_ACTIONS && process.env.GITHUB_REPOSITORY) {
+    const [owner, repo] = process.env.GITHUB_REPOSITORY.split('/');
+    if (repo && owner && repo.toLowerCase() === `${owner.toLowerCase()}.github.io`) {
+      return '/';
+    }
+    if (repo) {
+      return `/${repo}/`;
+    }
+  }
+  return '/';
+}
+
 export default defineConfig(() => {
+  const base = resolveBasePath();
+  const assetPrefix = base === './' ? '' : base;
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -14,7 +34,7 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
-          id: '/',
+          id: base,
           name: 'سامانه ارزیابی کمی پرونده‌های پزشکی',
           short_name: 'ممیزی پرونده',
           description: 'چک لیست آفلاین و گزارش تحلیلی ارزیابی کمی پرونده‌های پزشکی بیمارستان',
@@ -23,23 +43,23 @@ export default defineConfig(() => {
           display: 'standalone',
           dir: 'rtl',
           lang: 'fa',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: `${assetPrefix}pwa-192x192.png`,
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: `${assetPrefix}pwa-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: `${assetPrefix}pwa-maskable-512x512.png`,
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

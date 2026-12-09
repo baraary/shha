@@ -449,63 +449,67 @@ export const ChecklistView: React.FC<ChecklistViewProps> = ({
         </div>
       </section>
 
-      {/* Checklist Progress & Quick Controls Toolbar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="tabular-nums flex flex-wrap items-center gap-2 text-xs text-slate-600 sm:text-sm">
-          <span>
-            ارزیابی‌شده:{' '}
-            <strong className="font-bold text-slate-900">
-              {toPersianDigits(stats.evaluatedCount)}
-            </strong>{' '}
-            از {toPersianDigits(TOTAL_CHECKLIST_ITEMS)}
-          </span>
-          <span aria-hidden="true" className="text-slate-300">
-            ·
-          </span>
-          <span>
-            کامل:{' '}
-            <strong className="font-bold text-emerald-700">
-              {toPersianDigits(stats.completeCount)}
-            </strong>
-          </span>
-          <span aria-hidden="true" className="text-slate-300">
-            ·
-          </span>
-          <span>
-            دارای نقص:{' '}
-            <strong className="font-bold text-red-700">
-              {toPersianDigits(stats.defectCount)}
-            </strong>
-          </span>
-          <span aria-hidden="true" className="text-slate-300">
-            ·
-          </span>
-          <span>
-            بخش‌های دارای نقص:{' '}
-            <strong className="font-bold text-slate-900">
-              {toPersianDigits(stats.defectiveRows)}
-            </strong>{' '}
-            از {toPersianDigits(CHECKLIST_ROWS.length)}
-          </span>
-        </div>
+      {/* Sticky Checklist Progress & Quick Controls Toolbar */}
+      <div className="sticky top-0 z-20 -mx-4 bg-slate-50 px-4 py-1.5 sm:-mx-6 sm:px-6 md:top-[63px]">
+        <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-3">
+          <div className="tabular-nums flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-slate-600 sm:justify-start sm:text-sm">
+            <span>
+              ارزیابی:{' '}
+              <strong className="font-bold text-slate-900">
+                {toPersianDigits(stats.evaluatedCount)}
+              </strong>
+              <span className="text-slate-400">/</span>
+              {toPersianDigits(TOTAL_CHECKLIST_ITEMS)}
+            </span>
+            <span aria-hidden="true" className="text-slate-300">
+              ·
+            </span>
+            <span>
+              کامل:{' '}
+              <strong className="font-bold text-emerald-700">
+                {toPersianDigits(stats.completeCount)}
+              </strong>
+            </span>
+            <span aria-hidden="true" className="text-slate-300">
+              ·
+            </span>
+            <span>
+              نقص:{' '}
+              <strong className="font-bold text-red-700">
+                {toPersianDigits(stats.defectCount)}
+              </strong>
+            </span>
+            <span aria-hidden="true" className="text-slate-300">
+              ·
+            </span>
+            <span>
+              بخش ناقص:{' '}
+              <strong className="font-bold text-slate-900">
+                {toPersianDigits(stats.defectiveRows)}
+              </strong>
+              <span className="text-slate-400">/</span>
+              {toPersianDigits(CHECKLIST_ROWS.length)}
+            </span>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleFillRemainingComplete}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800 transition-colors hover:bg-teal-100 whitespace-nowrap"
-          >
-            <CheckCheck className="h-3.5 w-3.5" />
-            تکمیل موارد باقی‌مانده با «بله / کامل»
-          </button>
-          <button
-            type="button"
-            onClick={handleClearEvaluations}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 whitespace-nowrap"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            پاک کردن گزینه‌ها
-          </button>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+            <button
+              type="button"
+              onClick={handleFillRemainingComplete}
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-teal-300 bg-teal-50 px-2.5 py-1.5 text-[11px] font-semibold text-teal-800 transition-colors hover:bg-teal-100 sm:px-3.5 sm:text-xs whitespace-nowrap"
+            >
+              <CheckCheck className="h-3.5 w-3.5 shrink-0" />
+              <span>تکمیل باقیمانده (بله/کامل)</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleClearEvaluations}
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-slate-600 transition-colors hover:bg-slate-50 sm:px-3 sm:text-xs whitespace-nowrap"
+            >
+              <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+              <span>پاک کردن گزینه‌ها</span>
+            </button>
+          </div>
         </div>
       </div>
 
