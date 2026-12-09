@@ -1,0 +1,6 @@
+{
+  "name": "سامانه ارزیابی کمی پرونده‌های پزشکی",
+  "description": "چک لیست آفلاین و گزارش تحلیلی ارزیابی کمی پرونده‌های پزشکی بیمارستان با قابلیت همگام‌سازی گیت‌هاب و ورود لیست پزشکان از اکسل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
